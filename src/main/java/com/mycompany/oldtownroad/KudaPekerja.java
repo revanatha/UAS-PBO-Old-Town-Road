@@ -38,7 +38,7 @@ public class KudaPekerja extends Kuda {
 
     @Override
     public double hitungHarga() {
-        return getHargaDasar() + kapasitasBeban * 20_000;
+        return getHargaDasar() + kapasitasBeban * 20000;
     }
 
     @Override
