@@ -4,7 +4,7 @@
  */
 package com.mycompany.oldtownroad;
 
-public class KudaBalap extends Kuda {
+public class KudaBalap extends Kuda implements BersertifikatResmi {
     private int kecepatanMaks; //kmperjam(?) ya??
 
     public KudaBalap(
@@ -45,5 +45,10 @@ public class KudaBalap extends Kuda {
     public void tampilkanInfo() {
         super.tampilkanInfo();
         System.out.println("Kecepatan     : " + kecepatanMaks + " km/jam");
+    }
+    
+    @Override
+    public void buatSertifikat() {
+        System.out.println("Sertifikat Silsilah dan Catatan Lari Kuda " + getId());
     }
 }

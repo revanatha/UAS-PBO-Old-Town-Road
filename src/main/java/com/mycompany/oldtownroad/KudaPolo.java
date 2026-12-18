@@ -8,7 +8,7 @@ package com.mycompany.oldtownroad;
  *
  * @author Kelompok 7
  */
-public class KudaPolo extends Kuda {
+public class KudaPolo extends Kuda implements BersertifikatResmi {
     private int kelincahan; // skala 1-10
 
     public KudaPolo(
@@ -50,5 +50,10 @@ public class KudaPolo extends Kuda {
     public void tampilkanInfo() {
         super.tampilkanInfo();
         System.out.println("Kelincahan    : " + kelincahan + "/10");
+    }
+    
+    @Override
+    public void buatSertifikat() {
+        System.out.println("Sertifikat Tingkat Kemampuan Polo Kuda " + getId());
     }
 }

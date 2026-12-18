@@ -11,6 +11,6 @@ package com.mycompany.oldtownroad;
 public class OldTownRoad {
     
     public static void main(String[] args) {
-        System.out.println("Hello World!");
+        
     }
 }

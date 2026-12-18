@@ -4,12 +4,16 @@
  */
 package com.mycompany.oldtownroad;
 
+import java.io.Serializable;
+
 /**
  *
  * @author Kelompok 7
  */
 
-public abstract class Kuda {
+public abstract class Kuda implements Serializable {
+    private static final long serialVersionUID = 1L;
+    
     private String id;
     private int umur;
     private String warna;
