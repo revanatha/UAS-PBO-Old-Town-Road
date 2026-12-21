@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefWidth="1100" prefHeight="700"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.mycompany.oldtownroad.controller.MainController">
+
+    <top>
+        <HBox spacing="12" alignment="CENTER_LEFT" style="-fx-background-color: #5b3a1e;">
+            <padding>
+                <Insets top="12" right="20" bottom="12" left="20"/>
+            </padding>
+            <Label fx:id="lblJudulToko" text="OLD TOWN ROAD"
+                   style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblAdminAktif" text="Admin: -"
+                   style="-fx-text-fill: #f1e6d6; -fx-font-size: 13px;"/>
+            <Button text="Ubah Nama Toko" onAction="#handleUbahNamaToko"
+                    style="-fx-background-color: #b7791f; -fx-text-fill: white;"/>
+            <Button text="Simpan (Ctrl+S)" onAction="#handleSimpanData"
+                    style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            <Button text="Logout" onAction="#handleLogout"
+                    style="-fx-background-color: #ef4444; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+
+    <left><VBox spacing="6" prefWidth="170" style="-fx-background-color: #f1ebe2; -fx-padding: 12;"><Button fx:id="navDashboard" text="Dashboard" userData="Dashboard" onAction="#handleNavigasi" maxWidth="Infinity" alignment="CENTER_LEFT"/>
+<Button fx:id="navKatalog" text="Katalog Kuda" userData="Katalog" onAction="#handleNavigasi" maxWidth="Infinity" alignment="CENTER_LEFT"/>
+<Button fx:id="navTransaksi" text="Transaksi" userData="Transaksi" onAction="#handleNavigasi" maxWidth="Infinity" alignment="CENTER_LEFT"/>
+<Button fx:id="navRiwayat" text="Riwayat Transaksi" userData="Riwayat" onAction="#handleNavigasi" maxWidth="Infinity" alignment="CENTER_LEFT"/>
+<Button fx:id="navKelola" text="Kelola Kuda" userData="Kelola" onAction="#handleNavigasi" maxWidth="Infinity" alignment="CENTER_LEFT"/>
+</VBox></left>
+
+    <center>
+        <StackPane fx:id="konten"/>
+    </center>
+
+    <bottom>
+        <HBox spacing="15" alignment="CENTER_LEFT"
+              style="-fx-background-color: #f1ebe2; -fx-border-color: #d6c7b0; -fx-border-width: 1 0 0 0;">
+            <padding>
+                <Insets top="8" right="15" bottom="8" left="15"/>
+            </padding>
+            <Label fx:id="lblStatusBar" text="Siap digunakan."
+                   style="-fx-font-size: 12px; -fx-text-fill: #334155;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblStatistik" text="Kuda: 0"
+                   style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #5b3a1e;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
