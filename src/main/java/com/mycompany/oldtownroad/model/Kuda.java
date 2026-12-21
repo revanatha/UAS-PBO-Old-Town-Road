@@ -2,9 +2,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.mycompany.oldtownroad;
+package com.mycompany.oldtownroad.model;
 
 import java.io.Serializable;
+import java.util.Locale;
 
 /**
  *
@@ -14,19 +15,27 @@ import java.io.Serializable;
 public abstract class Kuda implements Serializable {
     private static final long serialVersionUID = 1L;
     
+    public static final String POLA_ID = "[A-Z]{2}\\d{3}";
+    public static final int UMUR_MAKS = 50;
+    private static final String CATATAN_DEFAULT = "-";
+    
     private String id;
     private int umur;
     private String warna;
     private double hargaDasar;
     private JenisKelamin jenisKelamin;
     private StatusKuda status;
+    private String catatan = CATATAN_DEFAULT;
     
     public Kuda(String id, int umur, String warna, double hargaDasar, JenisKelamin jenisKelamin) {
-        this.id = id;
-        this.umur = umur;
-        this.warna = warna;
+        if (id == null || !id.trim().matches(POLA_ID)) {
+            throw new IllegalArgumentException("ID kuda harus berformat 2 huruf kapital + 3 angka (contoh: KB001).");
+        }
+        this.id = id.trim();
+        setUmur(umur);
+        setWarna(warna);
         setHargaDasar(hargaDasar);
-        this.jenisKelamin = jenisKelamin;
+        setJenisKelamin(jenisKelamin);
         this.status = StatusKuda.TERSEDIA;
     }
     
@@ -36,6 +45,24 @@ public abstract class Kuda implements Serializable {
     public double getHargaDasar() { return hargaDasar; }
     public JenisKelamin getJenisKelamin() { return jenisKelamin; }
     public StatusKuda getStatus() { return status; }
+    
+    public String getCatatan() {
+        return (catatan == null || catatan.isBlank()) ? CATATAN_DEFAULT : catatan;
+    }
+
+    public void setUmur(int umur) {
+        if (umur < 0 || umur > UMUR_MAKS) {
+            throw new IllegalArgumentException("Umur harus 0 sampai " + UMUR_MAKS + " tahun.");
+        }
+        this.umur = umur;
+    }
+    
+    public void setWarna(String warna) {
+        if (warna == null || warna.isBlank()) {
+            throw new IllegalArgumentException("Warna harus diisi.");
+        }
+        this.warna = warna.trim();
+    }
     
     public void setHargaDasar(double hargaDasar) {
         if (hargaDasar <= 0) {
@@ -50,6 +77,10 @@ public abstract class Kuda implements Serializable {
 
     public void setStatus(StatusKuda status) { 
         this.status = status; 
+    }
+    
+    public void setCatatan(String catatan) {
+        this.catatan = catatan;
     }
 
     public abstract String getJenis();
