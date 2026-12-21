@@ -96,4 +96,9 @@ public abstract class Kuda implements Serializable {
         System.out.println("Harga Jual    : Rp" + hitungHarga());
         System.out.println("Status        : " + status);
     }
+    
+    public boolean isTersedia() {
+        return status == StatusKuda.TERSEDIA;
+    }
+
 }
