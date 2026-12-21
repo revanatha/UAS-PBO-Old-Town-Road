@@ -85,20 +85,31 @@ public abstract class Kuda implements Serializable {
 
     public abstract String getJenis();
     public abstract double hitungHarga();
+    public abstract String getSpesifikasi();
     
-    public void tampilkanInfo() {
-        System.out.println("ID            : " + id);
-        System.out.println("Jenis         : " + getJenis());
-        System.out.println("Umur          : " + umur + " tahun");
-        System.out.println("Warna         : " + warna);
-        System.out.println("Jenis Kelamin : " + jenisKelamin);
-        System.out.println("Harga Dasar   : Rp" + hargaDasar);
-        System.out.println("Harga Jual    : Rp" + hitungHarga());
-        System.out.println("Status        : " + status);
+    public String getDetailLengkap() {
+        return "ID            : " + id
+                + "\nJenis         : " + getJenis()
+                + "\nUmur          : " + umur + " tahun"
+                + "\nWarna         : " + warna
+                + "\nJenis Kelamin : " + jenisKelamin
+                + "\nSpesifikasi   : " + getSpesifikasi()
+                + "\nHarga Dasar   : " + formatRupiah(hargaDasar)
+                + "\nHarga Jual    : " + formatRupiah(hitungHarga())
+                + "\nStatus        : " + status
+                + "\nCatatan       : " + getCatatan();
     }
     
     public boolean isTersedia() {
         return status == StatusKuda.TERSEDIA;
     }
+    
+    public String getInfoTeks() {
+        return String.format("[%s] %s | %s | %s | %s",
+                getJenis(), id, warna, jenisKelamin, formatRupiah(hitungHarga()));
+    }
 
+    public static String formatRupiah(double nilai) {
+        return "Rp" + String.format(Locale.US, "%,.0f", nilai).replace(',', '.');
+    }
 }

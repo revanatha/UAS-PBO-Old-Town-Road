@@ -48,8 +48,7 @@ public class KudaTernak extends Kuda {
     }
 
     @Override
-    public void tampilkanInfo() {
-        super.tampilkanInfo();
-        System.out.println("Produktivitas : " + produktivitas + "/10");
+    public String getSpesifikasi() {
+        return "Produktivitas " + produktivitas + "/10";
     }
 }

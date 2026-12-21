@@ -43,8 +43,7 @@ public class KudaPekerja extends Kuda {
     }
 
     @Override
-    public void tampilkanInfo() {
-        super.tampilkanInfo();
-        System.out.println("Kapasitas     : " + kapasitasBeban + " kg");
+    public String getSpesifikasi() {
+        return "Kapasitas Beban " + kapasitasBeban + " kg";
     }
 }

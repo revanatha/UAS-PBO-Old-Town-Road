@@ -41,11 +41,10 @@ public class KudaBalap extends Kuda implements BersertifikatResmi {
     public double hitungHarga() {
         return getHargaDasar() + kecepatanMaks * 500_000;
     }
-
+    
     @Override
-    public void tampilkanInfo() {
-        super.tampilkanInfo();
-        System.out.println("Kecepatan     : " + kecepatanMaks + " km/jam");
+    public String getSpesifikasi() {
+        return "Kecepatan " + kecepatanMaks + " km/jam";
     }
     
     @Override

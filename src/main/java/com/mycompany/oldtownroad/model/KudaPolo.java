@@ -48,9 +48,8 @@ public class KudaPolo extends Kuda implements BersertifikatResmi {
     }
 
     @Override
-    public void tampilkanInfo() {
-        super.tampilkanInfo();
-        System.out.println("Kelincahan    : " + kelincahan + "/10");
+    public String getSpesifikasi() {
+        return "Kelincahan " + kelincahan + "/10";
     }
     
     @Override
