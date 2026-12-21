@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.oldtownroad.controller.DashboardController">
+<padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+<Label text="Dashboard" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #5b3a1e;"/>
+<FlowPane hgap="12" vgap="12"><VBox spacing="6" style="-fx-background-color: #f1ebe2; -fx-background-radius: 8; -fx-padding: 18;" prefWidth="260">
+    <Label text="Total kuda"/><Label fx:id="lblTotalKuda" text="-" style="-fx-font-size: 24px; -fx-font-weight: bold;"/></VBox>
+<VBox spacing="6" style="-fx-background-color: #f1ebe2; -fx-background-radius: 8; -fx-padding: 18;" prefWidth="260">
+    <Label text="Kuda tersedia"/><Label fx:id="lblTersedia" text="-" style="-fx-font-size: 24px; -fx-font-weight: bold;"/></VBox>
+<VBox spacing="6" style="-fx-background-color: #f1ebe2; -fx-background-radius: 8; -fx-padding: 18;" prefWidth="260">
+    <Label text="Pembeli"/><Label fx:id="lblTotalPembeli" text="-" style="-fx-font-size: 24px; -fx-font-weight: bold;"/></VBox>
+<VBox spacing="6" style="-fx-background-color: #f1ebe2; -fx-background-radius: 8; -fx-padding: 18;" prefWidth="260">
+    <Label text="Transaksi"/><Label fx:id="lblTotalTransaksi" text="-" style="-fx-font-size: 24px; -fx-font-weight: bold;"/></VBox>
+<VBox spacing="6" style="-fx-background-color: #f1ebe2; -fx-background-radius: 8; -fx-padding: 18;" prefWidth="260">
+    <Label text="Pendapatan"/><Label fx:id="lblPendapatan" text="-" style="-fx-font-size: 24px; -fx-font-weight: bold;"/></VBox>
+<VBox spacing="6" style="-fx-background-color: #f1ebe2; -fx-background-radius: 8; -fx-padding: 18;" prefWidth="260">
+    <Label text="Nilai stok"/><Label fx:id="lblNilaiStok" text="-" style="-fx-font-size: 24px; -fx-font-weight: bold;"/></VBox>
+</FlowPane>
+</VBox>
