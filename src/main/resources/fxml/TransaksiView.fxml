@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.oldtownroad.controller.TransaksiController">
+                <VBox spacing="12">
+                    <padding>
+                        <Insets top="15" right="15" bottom="15" left="15"/>
+                    </padding>
+
+                    <Label text="Proses Penjualan Kuda"
+                           style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #5b3a1e;"/>
+
+                    <GridPane hgap="10" vgap="10">
+                        <Label text="Pembeli:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <ComboBox fx:id="cbPembeliJual" promptText="Pilih pembeli..." prefWidth="380"
+                                  GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                        <Label text="Kuda (tersedia):" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                        <ComboBox fx:id="cbKudaJual" promptText="Pilih kuda..." prefWidth="380"
+                                  onAction="#handlePilihKudaJual"
+                                  GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                        <Label text="Harga jual:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                        <Label fx:id="lblHargaJual" text="-" style="-fx-font-weight: bold;"
+                               GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                        <Label fx:id="lblErrorJual" text="" wrapText="true"
+                               style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"
+                               GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                        <Button text="Proses Penjualan" onAction="#handleProsesPenjualan"
+                                style="-fx-background-color: #8b5a2b; -fx-text-fill: white; -fx-font-weight: bold;"
+                                GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                    </GridPane>
+
+                    </VBox>
+<Separator/>
+                <HBox spacing="20">
+                    <padding>
+                        <Insets top="15" right="15" bottom="15" left="15"/>
+                    </padding>
+
+                    <VBox spacing="8" prefWidth="400">
+                        <Label text="Registrasi Pembeli Baru (Validasi Regex &amp; Unik)"
+                               style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #5b3a1e;"/>
+
+                        <Label text="ID Pembeli (Format: P + 2-3 angka):"/>
+                        <TextField fx:id="tfIdPembeli" promptText="Contoh: P03"/>
+
+                        <Label text="Nama Pembeli (Min. 3 Karakter):"/>
+                        <TextField fx:id="tfNamaPembeli" promptText="Contoh: Budi Santoso"/>
+
+                        <Label text="No. Kontak (7-15 digit, boleh pakai tanda hubung):"/>
+                        <TextField fx:id="tfKontak" promptText="Contoh: 0812-3456789"/>
+
+                        <Label fx:id="lblErrorPembeli" text="" wrapText="true"
+                               style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"/>
+
+                        <HBox spacing="10">
+                            <Button text="Daftarkan Pembeli" onAction="#handleDaftarPembeli"
+                                    style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                            <Button text="Reset" onAction="#handleResetPembeli"/>
+                        </HBox>
+                    </VBox>
+
+                    <VBox spacing="10" HBox.hgrow="ALWAYS">
+                        <Label text="Daftar Pembeli Terdaftar (HashMap)"
+                               style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #5b3a1e;"/>
+                        <ListView fx:id="lvPembeli" VBox.vgrow="ALWAYS"/>
+                    </VBox>
+                </HBox>
+</VBox>
