@@ -34,11 +34,6 @@ import javafx.scene.Node;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.VBox;
 
-/**
- * Kerangka aplikasi: header, menu samping, status bar, dan pergantian halaman.
- *
- * @author Kelompok 7
- */
 public class MainController {
     private static final String JUDUL_KESALAHAN_FILE = "Kesalahan File";
 
