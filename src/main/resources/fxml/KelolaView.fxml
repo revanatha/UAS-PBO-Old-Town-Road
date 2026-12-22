@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.mycompany.oldtownroad.controller.KelolaController"
+            prefWidth="1000.0" prefHeight="650.0"
+            style="-fx-background-color: #f4f1ea;">
+
+    <top>
+        <VBox spacing="4.0" style="-fx-background-color: #5b3924;">
+            <padding>
+                <Insets top="18.0" right="24.0" bottom="18.0" left="24.0"/>
+            </padding>
+            <Label text="KELOLA DATA KUDA"
+                   style="-fx-font-size: 23px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Label text="Tambah, cari, perbarui, dan hapus data kuda"
+                   style="-fx-text-fill: #f2e7d8;"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="14.0">
+            <padding>
+                <Insets top="24.0" right="24.0" bottom="24.0" left="24.0"/>
+            </padding>
+
+            <HBox spacing="10.0">
+                <TextField fx:id="namaKudaField" promptText="Nama kuda" HBox.hgrow="ALWAYS"/>
+                <ComboBox fx:id="jenisKudaComboBox" promptText="Jenis kuda" prefWidth="180.0"/>
+                <TextField fx:id="hargaField" promptText="Harga" prefWidth="150.0"/>
+            </HBox>
+
+            <HBox spacing="10.0">
+                <TextField fx:id="statusField" promptText="Status kuda" HBox.hgrow="ALWAYS"/>
+                <Button fx:id="tambahButton" text="Tambah"/>
+                <Button fx:id="ubahButton" text="Ubah"/>
+                <Button fx:id="hapusButton" text="Hapus"/>
+                <Button fx:id="bersihkanButton" text="Bersihkan"/>
+            </HBox>
+
+            <HBox spacing="10.0">
+                <TextField fx:id="pencarianField" promptText="Cari nama kuda..."
+                           HBox.hgrow="ALWAYS"/>
+                <Button fx:id="cariButton" text="Cari"/>
+                <Button fx:id="muatUlangButton" text="Muat Ulang"/>
+            </HBox>
+
+            <TableView fx:id="kudaTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="namaColumn" text="Nama Kuda" prefWidth="220.0"/>
+                    <TableColumn fx:id="jenisColumn" text="Jenis" prefWidth="180.0"/>
+                    <TableColumn fx:id="hargaColumn" text="Harga" prefWidth="180.0"/>
+                    <TableColumn fx:id="statusColumn" text="Status" prefWidth="180.0"/>
+                </columns>
+            </TableView>
+
+            <Label fx:id="statusLabel" text="Siap mengelola data."
+                   style="-fx-text-fill: #62584f;"/>
+        </VBox>
+    </center>
+</BorderPane>
