@@ -1,0 +1,2 @@
+ID Transaksi: T001 | Pembeli: Budi Santoso (P01) | Kuda: Pekerja (KP001) | Harga: 2.1E7
+ID Transaksi: T001 | Pembeli: Siti Rahma (P02) | Kuda: Polo (KO001) | Harga: 5.6E7
