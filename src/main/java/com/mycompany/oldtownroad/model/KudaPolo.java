@@ -53,7 +53,7 @@ public class KudaPolo extends Kuda implements BersertifikatResmi {
     }
     
     @Override
-    public void buatSertifikat() {
-        System.out.println("Sertifikat Tingkat Kemampuan Polo Kuda " + getId());
+    public String buatSertifikat() {
+        return "Sertifikat Tingkat Kemampuan Polo Kuda " + getId();
     }
 }

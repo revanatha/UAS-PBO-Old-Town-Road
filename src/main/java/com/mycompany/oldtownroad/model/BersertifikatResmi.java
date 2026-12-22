@@ -9,5 +9,5 @@ package com.mycompany.oldtownroad.model;
  * @author Kelompok 7
  */
 public interface BersertifikatResmi {
-    void buatSertifikat();
+    String buatSertifikat();
 }

@@ -48,7 +48,7 @@ public class KudaBalap extends Kuda implements BersertifikatResmi {
     }
     
     @Override
-    public void buatSertifikat() {
-        System.out.println("Sertifikat Silsilah dan Catatan Lari Kuda " + getId());
+    public String buatSertifikat() {
+        return "Sertifikat Silsilah dan Catatan Lari Kuda " + getId();
     }
 }
