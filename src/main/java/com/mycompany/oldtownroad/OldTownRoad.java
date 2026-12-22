@@ -90,7 +90,7 @@ public class OldTownRoad extends Application {
             LoginController controller = loader.getController();
             controller.setOnLoginSuccess(this::tampilkanDashboard);
 
-            Scene sceneLogin = new Scene(root, 420, 300);
+            Scene sceneLogin = new Scene(root, 420, 460);
             sceneLogin.setOnKeyPressed(event -> {
                 if (event.getCode() == KeyCode.ESCAPE) {
                     controller.handleShortcutReset();
@@ -98,10 +98,12 @@ public class OldTownRoad extends Application {
             });
 
             primaryStage.setTitle(NAMA_TOKO + " - Login Admin");
+            primaryStage.setMinWidth(0);
+            primaryStage.setMinHeight(0);
+            primaryStage.setMaximized(false);
             primaryStage.setScene(sceneLogin);
             primaryStage.setResizable(false);
-            primaryStage.setWidth(420);
-            primaryStage.setHeight(330);
+            primaryStage.sizeToScene();
             primaryStage.centerOnScreen();
         } catch (IOException e) {
             DialogHelper.tampilkanAlert(AlertType.ERROR, "Kesalahan Memuat View",

@@ -59,6 +59,9 @@ public class KatalogController extends HalamanController {
     }
 
     private void muatKatalog() {
+        if (toko == null) {
+            return;
+        }
         fpKatalog.getChildren().clear();
         for (Kuda k : toko.getKudaTersedia()) {
             String jenis = cbKatalogJenis.getValue();

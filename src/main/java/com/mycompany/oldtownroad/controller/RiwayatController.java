@@ -41,6 +41,7 @@ public class RiwayatController extends HalamanController {
     @FXML
     public void initialize() {
         colTrxId.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getIdTransaksi()));
+        colTrxWaktu.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getWaktu()));
         colTrxPembeli.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNamaPembeli()));
         colTrxKuda.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getJenisKuda() + " " + c.getValue().getIdKuda()));
         colTrxHarga.setCellValueFactory(c -> new SimpleStringProperty(Kuda.formatRupiah(c.getValue().getHargaJual())));

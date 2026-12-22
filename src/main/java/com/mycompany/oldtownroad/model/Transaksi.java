@@ -5,6 +5,8 @@
 package com.mycompany.oldtownroad.model;
 
 import java.io.Serializable;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 /**
  *
@@ -19,6 +21,7 @@ public class Transaksi implements Serializable {
     private final String idPembeli;
     private final String namaPembeli;
     private final double hargaJual;
+    private final LocalDateTime waktu = LocalDateTime.now();
     
     public Transaksi(String idTransaksi, Kuda kuda, Pembeli pembeli) {
         this.idTransaksi = idTransaksi;
@@ -35,12 +38,15 @@ public class Transaksi implements Serializable {
     public String getIdPembeli() { return idPembeli; }
     public String getNamaPembeli() { return namaPembeli; }
     public double getHargaJual() { return hargaJual; }
+    public String getWaktu() {
+        return waktu.format(DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm"));
+    }
     
     public String getNota() {
         return "No. Transaksi : " + idTransaksi
                 + "\nPembeli       : " + namaPembeli + " (" + idPembeli + ")"
                 + "\nKuda          : " + jenisKuda + " (" + idKuda + ")"
-                + "\nHarga Jual    : " + hargaJual
+                + "\nHarga Jual    : " + Kuda.formatRupiah(hargaJual)
                 + "\nStatus        : Penjualan berhasil.";
     }
 
