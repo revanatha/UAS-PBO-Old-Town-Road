@@ -10,7 +10,7 @@ import java.io.Serializable;
  *
  * @author Kelompok 7
  */
-public class Pembeli {
+public class Pembeli implements Serializable {
     private static final long serialVersionUID = 1L;
     
     private final String idPembeli;
